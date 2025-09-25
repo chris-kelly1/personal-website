@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Chris Kelly — New grad software engineer. Explore projects, experience, and contact."
+    />
+    <meta name="author" content="Chris Kelly" />
+    <link rel="canonical" href="https://yourdomain.com" />
+
+    <!-- Theme color (light/dark) -->
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0f172a"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Chris Kelly — New grad" />
+    <meta
+      property="og:description"
+      content="Portfolio: projects, experience, and contact."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chris Kelly Portfolio" />
+    <meta property="og:url" content="https://yourdomain.com" />
+    <meta property="og:image" content="/images/hero-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chris Kelly — New grad" />
+    <meta
+      name="twitter:description"
+      content="Portfolio: projects, experience, and contact."
+    />
+    <meta name="twitter:image" content="/images/hero-banner.jpg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload critical images -->
+    <link rel="preload" as="image" href="/images/hero-banner.jpg" />
+    <link rel="preload" as="image" href="/images/headshot.jpg" />
+
+    <!-- JSON-LD Person schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chris Kelly",
+        "url": "https://yourdomain.com",
+        "jobTitle": "New grad",
+        "sameAs": [
+          "https://github.com/chris-kelly1",
+          "https://linkedin.com/in/yourusername"
+        ]
+      }
+    </script>
+
+    <!-- Env-driven meta and analytics loader (Vite) -->
+    <script type="module">
+      const siteUrl = import.meta.env.VITE_SITE_URL;
+      if (siteUrl) {
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute("href", siteUrl);
+
+        const ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute("content", siteUrl);
+
+        const ogImage = document.querySelector('meta[property="og:image"]');
+        const ogImageContent = ogImage?.getAttribute("content") || "";
+        if (ogImage && ogImageContent.startsWith("/")) {
+          const absolute = siteUrl.replace(/\/$/, "") + ogImageContent;
+          ogImage.setAttribute("content", absolute);
+        }
+
+        const ld = document.querySelector('script[type="application/ld+json"]');
+        if (ld && ld.textContent) {
+          try {
+            const data = JSON.parse(ld.textContent);
+            data.url = siteUrl;
+            ld.textContent = JSON.stringify(data);
+          } catch {}
+        }
+      }
+
+      const gaId = import.meta.env.VITE_GA_ID;
+      if (gaId) {
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        } // minimal GA shim
+        gtag("js", new Date());
+        gtag("config", gaId, { send_page_view: true, anonymize_ip: true });
+        // Expose for potential custom events
+        // @ts-ignore
+        window.gtag = gtag;
+      }
+
+      const plausibleDomain = import.meta.env.VITE_PLAUSIBLE_DOMAIN;
+      if (plausibleDomain) {
+        const s = document.createElement("script");
+        s.defer = true;
+        s.setAttribute("data-domain", plausibleDomain);
+        s.src = "https://plausible.io/js/script.js";
+        document.head.appendChild(s);
+      }
+    </script>
+
+    <title>Chris Kelly — New grad</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
